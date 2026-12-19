@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="az"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>sabuhicareer - Pesekar CV</title>
+<style>body{font-family:Arial;background:#0f172a;color:#fff;margin:0;padding:20px;text-align:center}.box{background:#1e293b;padding:20px;border-radius:16px;max-width:550px;margin:20px auto;text-align:left}input,textarea{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none;background:#0f172a;color:#fff;box-sizing:border-box}button{width:100%;padding:14px;background:#facc15;color:#000;font-weight:bold;border:none;border-radius:12px;font-size:16px;margin-top:8px;cursor:pointer}.tab{display:flex;gap:8px}.tab button{background:#334155;color:#fff}.tab button.active{background:#facc15;color:#000}#cv{background:#fff;color:#000;padding:20px;border-radius:12px;text-align:left;display:none;margin-top:20px}.price{background:#facc15;color:#000;padding:14px;border-radius:12px;font-weight:bold;text-align:center}</style>
+</head><body>
+<h1>sabuhi<span style="color:#facc15">career</span></h1>
+<p>Pesekar CV + Referans Mektubu - 6 saniyede ferqlen!</p>
+<div class="box"><div class="price">PREMIUM - 3.99 AZN / ay | Limitsiz CV + Mektub</div>
+<div class="tab"><button id="t1" class="active" onclick="show(1)">CV Yarat</button><button id="t2" onclick="show(2)">Referans Mektubu</button></div>
+<div id="p1">
+<input id="name" placeholder="Ad Soyad">
+<input id="job" placeholder="Istediyin is">
+<input id="phone" placeholder="Telefon">
+<textarea id="exp" placeholder="Tecruben"></textarea>
+<textarea id="skills" placeholder="Bacariqlarin"></textarea>
+<button onclick="makeCV()">CV-mi Yarat</button>
+</div>
+<div id="p2" style="display:none">
+<input id="rname" placeholder="Senin Adin">
+<input id="rcompany" placeholder="Hara muraciet edirsən? - Sirket adi">
+<input id="rjob" placeholder="Hansi vezifeye?">
+<textarea id="rwhy" placeholder="Niye seni goturmelidirler?"></textarea>
+<button onclick="makeRef()" style="background:#25D366;color:#fff">Referans Mektubunu Yarat</button>
+</div>
+<div id="cv"></div>
+<button id="editBtn" style="display:none;background:#334155;color:#fff" onclick="edit()">Duzelis Et</button>
+<button id="wa" style="display:none;background:#25D366;color:#fff" onclick="sendWA()">WhatsApp-la Sifaris Ver - 5 AZN</button>
+</div>
+<p style="font-size:12px;color:#94a3b8">© 2026 sabuhicareer | WhatsApp: +994-55-800-22-69</p>
+<script>
+let finalText='';
+function show(n){document.getElementById('p1').style.display=n==1?'block':'none';document.getElementById('p2').style.display=n==2?'block':'none';document.getElementById('t1').className=n==1?'active':'';document.getElementById('t2').className=n==2?'active':'';}
+function makeCV(){let n=document.getElementById('name').value||'Ad Soyad';let j=document.getElementById('job').value||'Vezife';let e=document.getElementById('exp').value||'-';let s=document.getElementById('skills').value||'-';finalText='Salam sabuhicareer! CV sifarisi: '+n+' | Is: '+j+' | Tecrube: '+e+' | Bacariqlar: '+s;document.getElementById('cv').style.display='block';document.getElementById('cv').innerHTML='<h2>'+n+'</h2><b>'+j+'</b><hr><b>Tecrube:</b><p>'+e+'</p><b>Bacariqlar:</b><p>'+s+'</p><p style=color:green>CV hazirdir!</p>';document.getElementById('editBtn').style.display='block';document.getElementById('wa').style.display='block';}
+function makeRef(){let n=document.getElementById('rname').value||'Ad Soyad';let c=document.getElementById('rcompany').value||'Sirket';let j=document.getElementById('rjob').value||'Vezife';let w=document.getElementById('rwhy').value||'Mesuliyyetli ve isini seven biriyem.';finalText='Salam sabuhicareer! Referans Mektubu: '+n+' | Sirket: '+c+' | Vezife: '+j+' | Sebeb: '+w;document.getElementById('cv').style.display='block';document.getElementById('cv').innerHTML='<h3>Hormetli '+c+' Ise Qebul Komandasi,</h3><p>Men, '+n+', '+j+' vezifenize muraciet edirem.</p><p>'+w+'</p><p>Hormetle,<br>'+n+'</p><p style=color:green>Mektubun hazirdir!</p>';document.getElementById('editBtn').style.display='block';document.getElementById('wa').style.display='block';}
+function edit(){alert('Yuxaridaki xanalara duzelis ele, yeniden Yarat-a bas!');window.scrollTo(0,0);}
+function sendWA(){window.open('https://wa.me/994558002269?text='+encodeURIComponent(finalText));}
+</script></body></html>
